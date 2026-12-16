@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L1 Data Center Operations Checklist</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="eyebrow">DATA CENTER OPERATIONS · L1</div>
+      <h1>Operations Inspection & RMA</h1>
+      <p>Structured rack inspections, clear escalation, and Jira-ready reporting.</p>
+    </header>
+
+    <main>
+      <section class="card metadata" aria-labelledby="details-heading">
+        <div class="section-heading"><div><span class="step">01</span><h2 id="details-heading">Inspection details</h2></div><span class="badge">MYT · UTC+08</span></div>
+        <div class="field-grid">
+          <label>Engineer name <input id="engineer" type="text" autocomplete="name" placeholder="Enter engineer name"></label>
+          <label>Shift <select id="shift"><option value="">Select shift</option><option>Day</option><option>Night</option></select></label>
+          <label>Inspection ticket <input id="inspectionTicket" type="text" placeholder="e.g. NCP-551"></label>
+          <label>Rack / Server location <input id="inspectionLocation" type="text" placeholder="Rack / node ID"></label>
+        </div>
+      </section>
+
+      <section id="checklistView" class="card" aria-labelledby="checklist-heading">
+        <div class="section-heading"><div><span class="step">02</span><h2 id="checklist-heading">L1 inspection checklist</h2></div><span class="badge">14 essential checks</span></div>
+        <div class="progress-header"><strong id="progressLabel">0 / 14 completed</strong><span id="progressPercent">0%</span></div>
+        <div class="progress-track" role="progressbar" id="progressBar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"><div id="progressFill"></div></div>
+        <p class="hint">Select Pass or Fail for each inspection. Add notes for abnormalities; notes are required for failed checks. Never mark an unverified check as Pass.</p>
+        <div id="checklistItems"></div>
+        <div class="view-actions"><button id="openRma" class="primary" type="button">Part Replacement Needed / Proceed to RMA <span aria-hidden="true">→</span></button></div>
+      </section>
+
+      <section id="rmaView" class="card" aria-labelledby="rma-heading" hidden>
+        <div class="section-heading"><div><span class="step">03</span><h2 id="rma-heading">RMA / part replacement</h2></div><span class="badge amber">Conditional workflow</span></div>
+        <p class="hint">Complete this section only when replacement is required. Physical work must follow approved authorization, maintenance window, and OEM procedure.</p>
+        <div class="field-grid">
+          <label>Ticket reference <input id="rmaTicket" placeholder="Jira / Service Desk ID"></label>
+          <label>Rack / Server location <input id="rmaLocation" placeholder="Rack / node / slot"></label>
+          <label>Component type <select id="componentType"><option value="">Select component</option><option>SSD</option><option>PSU</option><option>Fan</option><option>DIMM</option><option>Cable</option><option>Transceiver / OSFP</option><option>Network switch</option><option>Compute tray</option><option>Other</option></select></label>
+          <label>Faulty part serial number <input id="faultySerial" placeholder="Old S/N"></label>
+          <label>Replacement part serial number <input id="replacementSerial" placeholder="New S/N"></label>
+          <label>Replacement status <select id="replacementStatus"><option value="">Select status</option><option>Awaiting approval</option><option>Awaiting spare</option><option>In progress</option><option>Replaced · pending validation</option><option>Validated by L2 / vendor</option></select></label>
+          <label class="full-width">Engineer remarks <textarea id="remarks" rows="4" placeholder="Fault observed, approvals, replacement steps, validation, outstanding alarms..."></textarea></label>
+        </div>
+        <div class="view-actions"><button id="backToChecklist" type="button" class="secondary">← Back to Checklist</button><button id="removeRma" type="button" class="text-button">RMA not required</button></div>
+      </section>
+
+      <section class="card export-card" aria-labelledby="export-heading">
+        <div class="section-heading"><div><span class="step">04</span><h2 id="export-heading">Report & handover</h2></div></div>
+        <div id="validationMessage" class="notice" role="status" aria-live="polite">Complete all inspection items to prepare a final report. Draft exports are allowed and clearly marked incomplete.</div>
+        <div class="action-bar">
+          <button id="pdfButton" class="primary" type="button">Download PDF</button>
+          <button id="copyButton" class="secondary" type="button">Copy Summary to Clipboard</button>
+          <button id="resetButton" class="text-button" type="button">Clear form</button>
+        </div>
+        <p class="hint">PDF uses your browser's print dialog: select <strong>Save as PDF</strong>. This application does not upload or automatically save entries.</p>
+      </section>
+    </main>
+    <footer>Local-first prototype · Use dummy data on public GitHub Pages · Confirm internal access controls before operational deployment.</footer>
+  </div>
+  <section id="printReport" aria-label="Printable inspection report"></section>
+</body>
+</html>
